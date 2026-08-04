@@ -22,8 +22,8 @@
 LOG_MODULE_REGISTER(vcu_peripherals);
 
 /* macro ---------------------------------------------------------------------*/
-#define BTN_UP_TMAX_F 0.8
-#define BTN_UP_TMAX_R 1.0
+#define BTN_UP_TMAX_F 0.65
+#define BTN_UP_TMAX_R 1.2
 #define BTN_DOWN_TMAX_F 0.6
 #define BTN_DOWN_TMAX_R 0.9
 
