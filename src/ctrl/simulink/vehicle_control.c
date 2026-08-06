@@ -9,7 +9,7 @@
  *
  * Model version                  : 5.29
  * Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
- * C/C++ source code generated on : Sun Jul 19 01:27:59 2026
+ * C/C++ source code generated on : Thu Aug  6 14:11:23 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex-M
@@ -43,10 +43,9 @@ static vehicle_control_RT_MODEL vehicle_control_M_;
 vehicle_control_RT_MODEL *const vehicle_control_M = &vehicle_control_M_;
 extern const double rtCP_pooled_RXVSwQvYbp64[3];
 extern const double rtCP_pooled_H9ZWZ4ADDsDZ[3];
-extern const double rtCP_pooled_uwHIxEvoWXdL[24];
-extern const double rtCP_pooled_8QUqjQztIgEy[24];
-extern const double rtCP_pooled_H9OEu2SpkouB[23];
-extern const double rtCP_pooled_PTMBB9DE4cTK[23];
+extern const double rtCP_pooled_FXpHKCKujidv[21];
+extern const double rtCP_pooled_2dJ8Bq6CXK2R[21];
+extern const double rtCP_pooled_p9kCTuiR8YDC[21];
 extern const double rtCP_pooled_YP6SBkVgEhvQ[6];
 extern const double rtCP_pooled_F2Efh38yzWKs[6];
 
@@ -56,16 +55,16 @@ extern const double rtCP_pooled_F2Efh38yzWKs[6];
 #define rtCP_uDLookupTable_bp01Data    rtCP_pooled_H9ZWZ4ADDsDZ  /* Expression: [-1424.3699999999999;0;1424.3699999999999]
                                                                   * Referenced by: '<S33>/1-D Lookup Table'
                                                                   */
-#define rtCP_Steer_FL_tableData        rtCP_pooled_uwHIxEvoWXdL  /* Expression: [-21;-18;-16;-14;-12;-10;-8;-7;-5;-4;-3;-1;0;0;2;4;6;8;10;12;14;16;20;21]
+#define rtCP_Steer_FL_tableData        rtCP_pooled_FXpHKCKujidv  /* Expression: [-13;-12;-10;-9;-8;-6;-5;-4;-3;0;2;3;4;6;7;8;10;11;13;15;17]
                                                                   * Referenced by: '<S44>/Steer_FL'
                                                                   */
-#define rtCP_Steer_FL_bp01Data         rtCP_pooled_8QUqjQztIgEy  /* Expression: [-121;-111;-100;-89;-79;-69;-59;-51;-40;-31;-21;-10;0;9;19;29;39;51;59;70;79;90;111;118]
+#define rtCP_Steer_FL_bp01Data         rtCP_pooled_2dJ8Bq6CXK2R  /* Expression: [-100;-90;-80;-70;-60;-50;-40;-30;-20;0;20;30;40;50;60;70;80;90;100;110;125]
                                                                   * Referenced by: '<S44>/Steer_FL'
                                                                   */
-#define rtCP_Steer_FR_tableData        rtCP_pooled_H9OEu2SpkouB  /* Expression: [-20;-17;-16;-14;-12;-11;-9;-7;-5;-4;-2;0;1;3;5;7;9;11;13;15;17;20;24]
+#define rtCP_Steer_FR_tableData        rtCP_pooled_p9kCTuiR8YDC  /* Expression: [-12;-11;-10;-9;-8;-6;-5;-4;-3;0;3;4;6;7;9;10;11;13;15;17;20]
                                                                   * Referenced by: '<S44>/Steer_FR'
                                                                   */
-#define rtCP_Steer_FR_bp01Data         rtCP_pooled_PTMBB9DE4cTK  /* Expression: [-110;-100;-90;-80;-70;-60;-50;-40;-30;-20;-10;0;10;20;30;40;50;60;70;80;90;100;110]
+#define rtCP_Steer_FR_bp01Data         rtCP_pooled_2dJ8Bq6CXK2R  /* Expression: [-100;-90;-80;-70;-60;-50;-40;-30;-20;0;20;30;40;50;60;70;80;90;100;110;125]
                                                                   * Referenced by: '<S44>/Steer_FR'
                                                                   */
 #define rtCP_uDLookupTable5_tableData  rtCP_pooled_YP6SBkVgEhvQ  /* Expression: [20;20;17.08;13.33;8.75;1.67]
@@ -457,8 +456,8 @@ void vehicle_control_step(void)
   /* Unit Conversion - from: deg to: rad
      Expression: output = (0.0174533*input) + (0) */
   rtb_UnitConversion = (look1_binlx(Fz_f, rtCP_Steer_FL_bp01Data,
-    rtCP_Steer_FL_tableData, 23U) + look1_binlx(Fz_f, rtCP_Steer_FR_bp01Data,
-    rtCP_Steer_FR_tableData, 22U)) * 0.5 * 0.017453292519943295;
+    rtCP_Steer_FL_tableData, 20U) + look1_binlx(Fz_f, rtCP_Steer_FR_bp01Data,
+    rtCP_Steer_FR_tableData, 20U)) * 0.5 * 0.017453292519943295;
 
   /* Sum: '<S5>/Add3' incorporates:
    *  MATLAB Function: '<S5>/System ID'
