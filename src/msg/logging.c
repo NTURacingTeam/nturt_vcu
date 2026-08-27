@@ -48,7 +48,9 @@ static void states_cb(enum states_state state, bool is_entry, void *user_data) {
 
   if (is_entry) {
     char path[FS_MAX_PATH_LEN];
-    char *p = stpcpy(path, CONFIG_VCU_MSG_LOGGING_DIR);
+    strcpy(path, CONFIG_VCU_MSG_LOGGING_DIR);
+    char* p = path + strlen(path);
+
     *p = '/';
     p++;
 
