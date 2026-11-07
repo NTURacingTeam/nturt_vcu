@@ -58,6 +58,13 @@
 #define PARAM_FIXED_DIST 0.0
 #define PARAM_RPM_DERATE 1.0
 
+#define PARAM_LC_ENABLE 0.0
+#define PARAM_LC_LAM_REF 0.12
+#define PARAM_LC_MU_FF 0.8
+#define PARAM_LC_VX_SRC 1.0
+#define PARAM_LC_KP 3.72
+#define PARAM_LC_KI 23.2
+
 
 /**
  * @brief Specify aa control parameter. Used in @ref CTRL_PARAM_DECLARE and
@@ -115,7 +122,14 @@
       CTRL_PARAM(fixed_dist, double, PARAM_FIXED_DIST),                   \
       CTRL_PARAM(rpm_derate, double, PARAM_RPM_DERATE),                   \
       CTRL_PARAM(Kp, double, PARAM_KP), CTRL_PARAM(Ki, double, PARAM_KI), \
-      CTRL_PARAM(Kd, double, PARAM_KD)
+      CTRL_PARAM(Kd, double, PARAM_KD),\
+      CTRL_PARAM(lc_enable, double, PARAM_LC_ENABLE),\
+      CTRL_PARAM(lc_lam_ref, double, PARAM_LC_LAM_REF),\
+      CTRL_PARAM(lc_mu_ff, double, PARAM_LC_MU_FF),\
+      CTRL_PARAM(lc_vx_src, double, PARAM_LC_VX_SRC),\
+      CTRL_PARAM(lc_kp, double, PARAM_LC_KP),\
+      CTRL_PARAM(lc_ki, double, PARAM_LC_KI)
+
 
 /* function declaration ------------------------------------------------------*/
 CTRL_PARAM_DECLARE(CTRL_PARAM_LIST);

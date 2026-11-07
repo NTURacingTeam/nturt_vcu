@@ -13,6 +13,10 @@
 #include <zephyr/settings/settings.h>
 #include <zephyr/sys/util.h>
 #include <zephyr/zbus/zbus.h>
+#include <zephyr/device.h>
+#include <zephyr/devicetree.h>
+#include <zephyr/input/input.h>
+#include <zephyr/sys/atomic.h>
 
 // nturt includes
 #include <nturt/canbus/convert.h>
@@ -85,11 +89,13 @@ static void ctrl_init(struct ctrl_ctx *ctx);
 
 static int init();
 
+static void lc_input_cb(struct input_event* evt, void *user_data);
 static void msg_cb(const struct zbus_channel *chan);
 static void states_cb(enum states_state state, bool is_entry, void *user_data);
 static void thread(void *arg1, void *arg2, void *arg3);
 
 /* static variable -----------------------------------------------------------*/
+static atomic_t lc_button_state = ATOMIC_INIT(0);
 static struct ctrl_ctx g_ctx = {
     .lock = Z_MUTEX_INITIALIZER(g_ctx.lock),
     .state = CTRL_STATE_IDLE,
@@ -99,6 +105,8 @@ static struct ctrl_ctx g_ctx = {
 SYS_INIT(init, APPLICATION, CONFIG_VCU_CTRL_INIT_PRIORITY);
 K_THREAD_DEFINE(ctrl_thread, CONFIG_VCU_CTRL_STACK_SIZE, thread, &g_ctx, NULL,
                 NULL, CONFIG_VCU_CTRL_THREAD_PRIORITY, 0, 0);
+
+INPUT_CALLBACK_DEFINE(DEVICE_DT_GET(DT_NODELABEL(buttons)), lc_input_cb, NULL);
 
 ZBUS_LISTENER_DEFINE(ctrl_listener, msg_cb);
 ZBUS_CHAN_ADD_OBS(msg_sensor_cockpit_chan, ctrl_listener, 0);
@@ -118,6 +126,25 @@ STATES_CALLBACK_DEFINE(STATE_RUNNING | STATE_RUNNING_OK | STATE_RUNNING_ERROR,
 
 /* function definition -------------------------------------------------------*/
 CTRL_PARAM_DEFINE(CTRL_PARAM_LIST);
+
+static void lc_input_cb(
+    struct input_event *evt,
+    void *user_data)
+{
+    (void)user_data;
+
+    // Only handle EP7 Dashboard BTN2
+    if (evt->type != INPUT_EV_KEY ||
+        evt->code != INPUT_BTN_2) {
+        return;
+    }
+
+    // Pressed = 1, Released = 0
+    atomic_set(
+        &lc_button_state,
+        evt->value != 0
+    );
+}
 
 int ctrl_ctrl_change_gear() {
   k_mutex_lock(&g_ctx.lock, K_FOREVER);
@@ -204,6 +231,9 @@ static void thread(void *arg1, void *arg2, void *arg3) {
       vehicle_control_U.wheel = ctx->wheel;
       vehicle_control_U.imu = ctx->imu;
       vehicle_control_U.gps = ctx->gps;
+      // EP7 Launch Control button input
+      vehicle_control_U.lc_sw =
+          (atomic_get(&lc_button_state) != 0);
 
       vehicle_control_U.cockpit.accel = ctx->cockpit.accel/0.8;
       if (vehicle_control_U.cockpit.accel > 100.0) vehicle_control_U.cockpit.accel = 100.0;
