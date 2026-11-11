@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20.0)
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 17)
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 

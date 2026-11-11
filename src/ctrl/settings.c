@@ -95,7 +95,8 @@ static int ctrl_settings_export(int (*export_func)(const char* name,
                                                    size_t val_len)) {
   int ret;
   char path[SETTINGS_MAX_NAME_LEN + 1];
-  char* p = stpcpy(path, CTRL_SETTINGS_ROOT);
+  strcpy(path, CTRL_SETTINGS_ROOT);
+  char* p = path + strlen(path);
 
   N_FOR_EACH(_CTRL_SETTINGS_EXPORT, (;), CTRL_PARAM_LIST);
 
