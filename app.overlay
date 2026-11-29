@@ -131,3 +131,7 @@
         compatible = "zephyr,cdc-acm-uart";
     };
 };
+
+&pow_low {
+    status = "disabled";
+};
