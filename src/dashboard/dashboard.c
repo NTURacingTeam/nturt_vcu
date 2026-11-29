@@ -391,12 +391,6 @@ static void input_cb(struct input_event* evt, void* user_data) {
     return;
   }
 
-  // LC button LED 
-  if (evt->code == INPUT_BTN_2) {
-    dashboard_led_set(LED_NUM_LC, evt->value != 0);
-  }
-
-
   if (evt->type == INPUT_EV_KEY && evt->code == INPUT_BTN_MODE && evt->value &&
       !(states_get() & (STATE_RTD_SOUND | STATE_RUNNING))) {
     enum dashboard_mode next_mode =

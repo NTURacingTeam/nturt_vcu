@@ -30,6 +30,7 @@
 #include "vcu/ctrl/states.h"
 #include "vcu/msg/msg.h"
 #include "vcu/telemetry.h"
+#include "vcu/dashboard.h"
 
 LOG_MODULE_REGISTER(vcu_ctrl);
 
@@ -72,6 +73,7 @@ struct ctrl_ctx {
 
   enum ctrl_state state;
 
+  bool lc_led_on;
   uint32_t gear;  // 0 for forward, 1 for reverse
 
   struct msg_sensor_cockpit cockpit;
@@ -242,7 +244,19 @@ static void thread(void *arg1, void *arg2, void *arg3) {
       }
       
       vehicle_control_step();
+      double lc_state = vehicle_control_Y.lc_state;
 
+      // OFF = 0, ARMED = 1, LAUNCH = 2, HANDOVER = 3
+      bool lc_led_on =
+          (lc_state == 1.0 ||
+          lc_state == 2.0 ||
+          lc_state == 3.0);
+
+      // Only update LED when the state changes
+      if (ctx->lc_led_on != lc_led_on) {
+          dashboard_led_set(LED_NUM_LC, lc_led_on);
+          ctx->lc_led_on = lc_led_on;
+      }
       msg.torque = vehicle_control_Y.torq.torque;
 #endif  // CONFIG_VCU_CTRL_ALGO_SIMULINK
 
@@ -335,6 +349,9 @@ static void states_cb(enum states_state state, bool is_entry, void *user_data) {
         zbus_chan_pub(&msg_ctrl_torque_chan, &msg, K_FOREVER);
 
         ctx->state = CTRL_STATE_IDLE;
+
+        dashboard_led_set(LED_NUM_LC, false);
+        ctx->lc_led_on = false;
       }
       break;
 

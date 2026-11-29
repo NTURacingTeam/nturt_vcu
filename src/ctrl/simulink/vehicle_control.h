@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'vehicle_control'.
  *
- * Model version                  : 6.6
+ * Model version                  : 6.7
  * Simulink Coder version         : 26.1 (R2026a) 20-Nov-2025
- * C/C++ source code generated on : Sat Nov  7 11:03:04 2026
+ * C/C++ source code generated on : Sun Nov 29 10:02:31 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex-M
@@ -51,92 +51,93 @@ typedef struct vehicle_control_tag_RTM vehicle_control_RT_MODEL;
 
 /* Block signals and states (default storage) for system '<Root>' */
 typedef struct {
-  double z_wf_DSTATE[4];               /* '<S18>/z_wf' */
-  double z_wd_DSTATE[4];               /* '<S18>/z_wd' */
   double T_prev_DSTATE[4];             /* '<S10>/T_prev' */
+  double z_wd_DSTATE[4];               /* '<S18>/z_wd' */
+  double z_wf_DSTATE[4];               /* '<S18>/z_wf' */
   double Integrator_DSTATE[4];         /* '<S13>/Integrator' */
   double PrevY[4];                     /* '<S13>/rate_limit' */
+  double UnitDelay_DSTATE;             /* '<S49>/Unit Delay' */
+  double UnitDelay1_DSTATE;            /* '<S49>/Unit Delay1' */
+  double UnitDelay2_DSTATE;            /* '<S49>/Unit Delay2' */
+  double UnitDelay3_DSTATE;            /* '<S49>/Unit Delay3' */
+  double UnitDelay_DSTATE_h;           /* '<S51>/Unit Delay' */
+  double UnitDelay1_DSTATE_a;          /* '<S51>/Unit Delay1' */
+  double UnitDelay2_DSTATE_n;          /* '<S51>/Unit Delay2' */
+  double UnitDelay3_DSTATE_o;          /* '<S51>/Unit Delay3' */
+  double UnitDelay4_DSTATE;            /* '<S51>/Unit Delay4' */
+  double UnitDelay_DSTATE_m;           /* '<S50>/Unit Delay' */
+  double UnitDelay1_DSTATE_f;          /* '<S50>/Unit Delay1' */
+  double UnitDelay2_DSTATE_p;          /* '<S50>/Unit Delay2' */
+  double UD_DSTATE;                    /* '<S26>/UD' */
+  double UnitDelay_DSTATE_n;           /* '<S47>/Unit Delay' */
+  double UnitDelay1_DSTATE_i;          /* '<S47>/Unit Delay1' */
+  double UnitDelay2_DSTATE_b;          /* '<S47>/Unit Delay2' */
+  double UnitDelay3_DSTATE_f;          /* '<S47>/Unit Delay3' */
+  double UnitDelay4_DSTATE_o;          /* '<S47>/Unit Delay4' */
+  double UD_DSTATE_i;                  /* '<S27>/UD' */
+  double UnitDelay_DSTATE_hd;          /* '<S57>/Unit Delay' */
+  double UnitDelay1_DSTATE_e;          /* '<S57>/Unit Delay1' */
+  double UnitDelay2_DSTATE_f;          /* '<S57>/Unit Delay2' */
+  double UnitDelay3_DSTATE_fw;         /* '<S57>/Unit Delay3' */
+  double UnitDelay4_DSTATE_oj;         /* '<S57>/Unit Delay4' */
+  double UnitDelay5_DSTATE;            /* '<S57>/Unit Delay5' */
+  double UnitDelay6_DSTATE;            /* '<S57>/Unit Delay6' */
+  double UnitDelay_DSTATE_c;           /* '<S58>/Unit Delay' */
+  double UnitDelay1_DSTATE_h;          /* '<S58>/Unit Delay1' */
+  double UnitDelay2_DSTATE_pe;         /* '<S58>/Unit Delay2' */
+  double UnitDelay3_DSTATE_e;          /* '<S58>/Unit Delay3' */
+  double UnitDelay4_DSTATE_p;          /* '<S58>/Unit Delay4' */
+  double UnitDelay5_DSTATE_f;          /* '<S58>/Unit Delay5' */
+  double UnitDelay6_DSTATE_a;          /* '<S58>/Unit Delay6' */
+  double DiscreteTimeIntegrator2_DSTATE;/* '<S6>/Discrete-Time Integrator2' */
+  double UnitDelay_DSTATE_j;           /* '<S60>/Unit Delay' */
+  double UnitDelay1_DSTATE_c;          /* '<S60>/Unit Delay1' */
+  double UnitDelay2_DSTATE_fw;         /* '<S60>/Unit Delay2' */
+  double UnitDelay3_DSTATE_m;          /* '<S60>/Unit Delay3' */
+  double UnitDelay4_DSTATE_f;          /* '<S60>/Unit Delay4' */
+  double UnitDelay5_DSTATE_e;          /* '<S60>/Unit Delay5' */
+  double UnitDelay6_DSTATE_j;          /* '<S60>/Unit Delay6' */
+  double UnitDelay_DSTATE_g;           /* '<S61>/Unit Delay' */
+  double UnitDelay1_DSTATE_n;          /* '<S61>/Unit Delay1' */
+  double UnitDelay2_DSTATE_d;          /* '<S61>/Unit Delay2' */
+  double UnitDelay3_DSTATE_l;          /* '<S61>/Unit Delay3' */
+  double UnitDelay4_DSTATE_i;          /* '<S61>/Unit Delay4' */
+  double UnitDelay5_DSTATE_c;          /* '<S61>/Unit Delay5' */
+  double UnitDelay6_DSTATE_f;          /* '<S61>/Unit Delay6' */
+  double UnitDelay_DSTATE_jf;          /* '<S62>/Unit Delay' */
+  double UnitDelay1_DSTATE_b;          /* '<S62>/Unit Delay1' */
+  double UnitDelay2_DSTATE_l;          /* '<S62>/Unit Delay2' */
+  double UnitDelay3_DSTATE_mt;         /* '<S62>/Unit Delay3' */
+  double UnitDelay4_DSTATE_j;          /* '<S62>/Unit Delay4' */
+  double UnitDelay5_DSTATE_h;          /* '<S62>/Unit Delay5' */
+  double UnitDelay6_DSTATE_ab;         /* '<S62>/Unit Delay6' */
+  double UnitDelay_DSTATE_b;           /* '<S63>/Unit Delay' */
+  double UnitDelay1_DSTATE_p;          /* '<S63>/Unit Delay1' */
+  double UnitDelay2_DSTATE_k;          /* '<S63>/Unit Delay2' */
+  double UnitDelay3_DSTATE_lk;         /* '<S63>/Unit Delay3' */
+  double UnitDelay4_DSTATE_n;          /* '<S63>/Unit Delay4' */
+  double UnitDelay5_DSTATE_a;          /* '<S63>/Unit Delay5' */
+  double UnitDelay6_DSTATE_j0;         /* '<S63>/Unit Delay6' */
+  double Delay_DSTATE;                 /* '<S77>/Delay' */
+  double Delay_DSTATE_o;               /* '<S83>/Delay' */
+  double Delay_DSTATE_e;               /* '<S89>/Delay' */
+  double Delay_DSTATE_l;               /* '<S95>/Delay' */
+  double PL_k_delay_DSTATE;            /* '<Root>/PL_k_delay' */
   double run_prev_DSTATE;              /* '<S9>/run_prev' */
   double z_axf_DSTATE;                 /* '<S9>/z_axf' */
   double z_mu_DSTATE;                  /* '<S10>/z_mu' */
-  double UnitDelay_DSTATE;             /* '<S48>/Unit Delay' */
-  double UnitDelay1_DSTATE;            /* '<S48>/Unit Delay1' */
-  double UnitDelay2_DSTATE;            /* '<S48>/Unit Delay2' */
-  double UnitDelay3_DSTATE;            /* '<S48>/Unit Delay3' */
-  double UnitDelay_DSTATE_h;           /* '<S50>/Unit Delay' */
-  double UnitDelay1_DSTATE_a;          /* '<S50>/Unit Delay1' */
-  double UnitDelay2_DSTATE_n;          /* '<S50>/Unit Delay2' */
-  double UnitDelay3_DSTATE_o;          /* '<S50>/Unit Delay3' */
-  double UnitDelay4_DSTATE;            /* '<S50>/Unit Delay4' */
-  double UnitDelay_DSTATE_m;           /* '<S49>/Unit Delay' */
-  double UnitDelay1_DSTATE_f;          /* '<S49>/Unit Delay1' */
-  double UnitDelay2_DSTATE_p;          /* '<S49>/Unit Delay2' */
-  double UD_DSTATE;                    /* '<S25>/UD' */
-  double UnitDelay_DSTATE_n;           /* '<S46>/Unit Delay' */
-  double UnitDelay1_DSTATE_i;          /* '<S46>/Unit Delay1' */
-  double UnitDelay2_DSTATE_b;          /* '<S46>/Unit Delay2' */
-  double UnitDelay3_DSTATE_f;          /* '<S46>/Unit Delay3' */
-  double UnitDelay4_DSTATE_o;          /* '<S46>/Unit Delay4' */
-  double UD_DSTATE_i;                  /* '<S26>/UD' */
-  double UnitDelay_DSTATE_hd;          /* '<S56>/Unit Delay' */
-  double UnitDelay1_DSTATE_e;          /* '<S56>/Unit Delay1' */
-  double UnitDelay2_DSTATE_f;          /* '<S56>/Unit Delay2' */
-  double UnitDelay3_DSTATE_fw;         /* '<S56>/Unit Delay3' */
-  double UnitDelay4_DSTATE_oj;         /* '<S56>/Unit Delay4' */
-  double UnitDelay5_DSTATE;            /* '<S56>/Unit Delay5' */
-  double UnitDelay6_DSTATE;            /* '<S56>/Unit Delay6' */
-  double UnitDelay_DSTATE_c;           /* '<S57>/Unit Delay' */
-  double UnitDelay1_DSTATE_h;          /* '<S57>/Unit Delay1' */
-  double UnitDelay2_DSTATE_pe;         /* '<S57>/Unit Delay2' */
-  double UnitDelay3_DSTATE_e;          /* '<S57>/Unit Delay3' */
-  double UnitDelay4_DSTATE_p;          /* '<S57>/Unit Delay4' */
-  double UnitDelay5_DSTATE_f;          /* '<S57>/Unit Delay5' */
-  double UnitDelay6_DSTATE_a;          /* '<S57>/Unit Delay6' */
-  double DiscreteTimeIntegrator2_DSTATE;/* '<S6>/Discrete-Time Integrator2' */
-  double UnitDelay_DSTATE_j;           /* '<S59>/Unit Delay' */
-  double UnitDelay1_DSTATE_c;          /* '<S59>/Unit Delay1' */
-  double UnitDelay2_DSTATE_fw;         /* '<S59>/Unit Delay2' */
-  double UnitDelay3_DSTATE_m;          /* '<S59>/Unit Delay3' */
-  double UnitDelay4_DSTATE_f;          /* '<S59>/Unit Delay4' */
-  double UnitDelay5_DSTATE_e;          /* '<S59>/Unit Delay5' */
-  double UnitDelay6_DSTATE_j;          /* '<S59>/Unit Delay6' */
-  double UnitDelay_DSTATE_g;           /* '<S60>/Unit Delay' */
-  double UnitDelay1_DSTATE_n;          /* '<S60>/Unit Delay1' */
-  double UnitDelay2_DSTATE_d;          /* '<S60>/Unit Delay2' */
-  double UnitDelay3_DSTATE_l;          /* '<S60>/Unit Delay3' */
-  double UnitDelay4_DSTATE_i;          /* '<S60>/Unit Delay4' */
-  double UnitDelay5_DSTATE_c;          /* '<S60>/Unit Delay5' */
-  double UnitDelay6_DSTATE_f;          /* '<S60>/Unit Delay6' */
-  double UnitDelay_DSTATE_jf;          /* '<S61>/Unit Delay' */
-  double UnitDelay1_DSTATE_b;          /* '<S61>/Unit Delay1' */
-  double UnitDelay2_DSTATE_l;          /* '<S61>/Unit Delay2' */
-  double UnitDelay3_DSTATE_mt;         /* '<S61>/Unit Delay3' */
-  double UnitDelay4_DSTATE_j;          /* '<S61>/Unit Delay4' */
-  double UnitDelay5_DSTATE_h;          /* '<S61>/Unit Delay5' */
-  double UnitDelay6_DSTATE_ab;         /* '<S61>/Unit Delay6' */
-  double UnitDelay_DSTATE_b;           /* '<S62>/Unit Delay' */
-  double UnitDelay1_DSTATE_p;          /* '<S62>/Unit Delay1' */
-  double UnitDelay2_DSTATE_k;          /* '<S62>/Unit Delay2' */
-  double UnitDelay3_DSTATE_lk;         /* '<S62>/Unit Delay3' */
-  double UnitDelay4_DSTATE_n;          /* '<S62>/Unit Delay4' */
-  double UnitDelay5_DSTATE_a;          /* '<S62>/Unit Delay5' */
-  double UnitDelay6_DSTATE_j0;         /* '<S62>/Unit Delay6' */
-  double Delay_DSTATE;                 /* '<S76>/Delay' */
-  double Delay_DSTATE_o;               /* '<S82>/Delay' */
-  double Delay_DSTATE_e;               /* '<S88>/Delay' */
-  double Delay_DSTATE_l;               /* '<S94>/Delay' */
-  double Memory_PreviousInput;         /* '<S52>/Memory' */
-  double Memory2_PreviousInput;        /* '<S52>/Memory2' */
-  double Memory3_PreviousInput;        /* '<S52>/Memory3' */
-  double Memory_PreviousInput_e;       /* '<S53>/Memory' */
-  double Memory2_PreviousInput_e;      /* '<S53>/Memory2' */
-  double Memory3_PreviousInput_b;      /* '<S53>/Memory3' */
-  double Memory_PreviousInput_m;       /* '<S54>/Memory' */
-  double Memory2_PreviousInput_b;      /* '<S54>/Memory2' */
-  double Memory3_PreviousInput_a;      /* '<S54>/Memory3' */
-  double Memory_PreviousInput_l;       /* '<S55>/Memory' */
-  double Memory2_PreviousInput_a;      /* '<S55>/Memory2' */
-  double Memory3_PreviousInput_c;      /* '<S55>/Memory3' */
+  double Memory_PreviousInput;         /* '<S53>/Memory' */
+  double Memory2_PreviousInput;        /* '<S53>/Memory2' */
+  double Memory3_PreviousInput;        /* '<S53>/Memory3' */
+  double Memory_PreviousInput_e;       /* '<S54>/Memory' */
+  double Memory2_PreviousInput_e;      /* '<S54>/Memory2' */
+  double Memory3_PreviousInput_b;      /* '<S54>/Memory3' */
+  double Memory_PreviousInput_m;       /* '<S55>/Memory' */
+  double Memory2_PreviousInput_b;      /* '<S55>/Memory2' */
+  double Memory3_PreviousInput_a;      /* '<S55>/Memory3' */
+  double Memory_PreviousInput_l;       /* '<S56>/Memory' */
+  double Memory2_PreviousInput_a;      /* '<S56>/Memory2' */
+  double Memory3_PreviousInput_c;      /* '<S56>/Memory3' */
   double Memory7_PreviousInput;        /* '<S6>/Memory7' */
   double vi;                           /* '<S3>/VxRef' */
   double axb;                          /* '<S3>/VxRef' */
@@ -156,10 +157,10 @@ typedef struct {
   double a;                            /* '<S3>/StateMachine' */
   double rate;                         /* '<S3>/StateMachine' */
   double steer0;                       /* '<S3>/StateMachine' */
-  bool icLoad;                         /* '<S76>/Delay' */
-  bool icLoad_f;                       /* '<S82>/Delay' */
-  bool icLoad_fb;                      /* '<S88>/Delay' */
-  bool icLoad_o;                       /* '<S94>/Delay' */
+  bool icLoad;                         /* '<S77>/Delay' */
+  bool icLoad_f;                       /* '<S83>/Delay' */
+  bool icLoad_fb;                      /* '<S89>/Delay' */
+  bool icLoad_o;                       /* '<S95>/Delay' */
 } vehicle_control_DW;
 
 /* External inputs (root inport signals with default storage) */
@@ -178,6 +179,7 @@ typedef struct {
 typedef struct {
   msg_ctrl_torque torq;                /* '<Root>/torq' */
   msg_ctrl_tc tc;                      /* '<Root>/tc' */
+  double lc_state;                     /* '<Root>/lc_state' */
 } vehicle_control_ExtY;
 
 /* Real-time Model Data Structure */
@@ -217,8 +219,8 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  * Block '<S14>/vx_floor' : Unused code path elimination
  * Block '<S6>/Add4' : Unused code path elimination
  * Block '<S6>/Add5' : Unused code path elimination
- * Block '<S25>/Data Type Duplicate' : Unused code path elimination
  * Block '<S26>/Data Type Duplicate' : Unused code path elimination
+ * Block '<S27>/Data Type Duplicate' : Unused code path elimination
  * Block '<S6>/Display' : Unused code path elimination
  * Block '<S6>/Gain2' : Unused code path elimination
  * Block '<S6>/Gain21' : Unused code path elimination
@@ -228,8 +230,6 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  * Block '<S6>/Memory11' : Unused code path elimination
  * Block '<S6>/Memory8' : Unused code path elimination
  * Block '<S6>/Memory9' : Unused code path elimination
- * Block '<S38>/Data Type Duplicate' : Unused code path elimination
- * Block '<S38>/Data Type Propagation' : Unused code path elimination
  * Block '<S39>/Data Type Duplicate' : Unused code path elimination
  * Block '<S39>/Data Type Propagation' : Unused code path elimination
  * Block '<S40>/Data Type Duplicate' : Unused code path elimination
@@ -244,6 +244,8 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  * Block '<S44>/Data Type Propagation' : Unused code path elimination
  * Block '<S45>/Data Type Duplicate' : Unused code path elimination
  * Block '<S45>/Data Type Propagation' : Unused code path elimination
+ * Block '<S46>/Data Type Duplicate' : Unused code path elimination
+ * Block '<S46>/Data Type Propagation' : Unused code path elimination
  * Block '<S6>/Scope1' : Unused code path elimination
  * Block '<S6>/Scope10' : Unused code path elimination
  * Block '<S6>/Scope11' : Unused code path elimination
@@ -258,32 +260,32 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  * Block '<S6>/Scope3' : Unused code path elimination
  * Block '<S6>/Scope5' : Unused code path elimination
  * Block '<S6>/Scope9' : Unused code path elimination
- * Block '<S76>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S77>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S79>/Data Type Duplicate' : Unused code path elimination
+ * Block '<S79>/Data Type Propagation' : Unused code path elimination
  * Block '<S78>/Data Type Duplicate' : Unused code path elimination
  * Block '<S78>/Data Type Propagation' : Unused code path elimination
- * Block '<S77>/Data Type Duplicate' : Unused code path elimination
- * Block '<S77>/Data Type Propagation' : Unused code path elimination
- * Block '<S52>/Scope' : Unused code path elimination
- * Block '<S82>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S53>/Scope' : Unused code path elimination
+ * Block '<S83>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S85>/Data Type Duplicate' : Unused code path elimination
+ * Block '<S85>/Data Type Propagation' : Unused code path elimination
  * Block '<S84>/Data Type Duplicate' : Unused code path elimination
  * Block '<S84>/Data Type Propagation' : Unused code path elimination
- * Block '<S83>/Data Type Duplicate' : Unused code path elimination
- * Block '<S83>/Data Type Propagation' : Unused code path elimination
- * Block '<S88>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S89>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S91>/Data Type Duplicate' : Unused code path elimination
+ * Block '<S91>/Data Type Propagation' : Unused code path elimination
  * Block '<S90>/Data Type Duplicate' : Unused code path elimination
  * Block '<S90>/Data Type Propagation' : Unused code path elimination
- * Block '<S89>/Data Type Duplicate' : Unused code path elimination
- * Block '<S89>/Data Type Propagation' : Unused code path elimination
- * Block '<S54>/Scope' : Unused code path elimination
- * Block '<S94>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S55>/Scope' : Unused code path elimination
+ * Block '<S95>/FixPt Data Type Duplicate' : Unused code path elimination
+ * Block '<S97>/Data Type Duplicate' : Unused code path elimination
+ * Block '<S97>/Data Type Propagation' : Unused code path elimination
  * Block '<S96>/Data Type Duplicate' : Unused code path elimination
  * Block '<S96>/Data Type Propagation' : Unused code path elimination
- * Block '<S95>/Data Type Duplicate' : Unused code path elimination
- * Block '<S95>/Data Type Propagation' : Unused code path elimination
- * Block '<S100>/Unit Conversion' : Unused code path elimination
  * Block '<S101>/Unit Conversion' : Unused code path elimination
- * Block '<S58>/to_iso_FL' : Unused code path elimination
- * Block '<S58>/to_iso_FR' : Unused code path elimination
+ * Block '<S102>/Unit Conversion' : Unused code path elimination
+ * Block '<S59>/to_iso_FL' : Unused code path elimination
+ * Block '<S59>/to_iso_FR' : Unused code path elimination
  * Block '<S6>/k_brake' : Unused code path elimination
  * Block '<S12>/lc_ax_scale' : Eliminated nontunable gain of 1
  * Block '<S3>/T_normal_dbl' : Eliminate redundant data type conversion
@@ -299,10 +301,10 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  * Block '<S3>/steer_dbl' : Eliminate redundant data type conversion
  * Block '<S3>/vx_a_dbl' : Eliminate redundant data type conversion
  * Block '<S3>/vx_a_ok_dbl' : Eliminate redundant data type conversion
- * Block '<S76>/Zero-Order Hold' : Eliminated since input and output rates are identical
- * Block '<S82>/Zero-Order Hold' : Eliminated since input and output rates are identical
- * Block '<S88>/Zero-Order Hold' : Eliminated since input and output rates are identical
- * Block '<S94>/Zero-Order Hold' : Eliminated since input and output rates are identical
+ * Block '<S77>/Zero-Order Hold' : Eliminated since input and output rates are identical
+ * Block '<S83>/Zero-Order Hold' : Eliminated since input and output rates are identical
+ * Block '<S89>/Zero-Order Hold' : Eliminated since input and output rates are identical
+ * Block '<S95>/Zero-Order Hold' : Eliminated since input and output rates are identical
  */
 
 /*-
@@ -321,7 +323,7 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  *
  * '<Root>' : 'vehicle_control'
  * '<S1>'   : 'vehicle_control/Angle Conversion'
- * '<S2>'   : 'vehicle_control/Angle Conversion1'
+ * '<S2>'   : 'vehicle_control/FinalLimit'
  * '<S3>'   : 'vehicle_control/LaunchControl'
  * '<S4>'   : 'vehicle_control/MATLAB Function'
  * '<S5>'   : 'vehicle_control/MATLAB Function1'
@@ -340,93 +342,94 @@ extern vehicle_control_RT_MODEL *const vehicle_control_M;
  * '<S18>'  : 'vehicle_control/LaunchControl/Wheel_Accel'
  * '<S19>'  : 'vehicle_control/LaunchControl/Mu_Estimator/mu_limits'
  * '<S20>'  : 'vehicle_control/LaunchControl/Slip_PI/T_limits'
- * '<S21>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion4'
- * '<S22>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion5'
- * '<S23>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion6'
- * '<S24>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion7'
- * '<S25>'  : 'vehicle_control/Vehicle Control(TV&TC)/Discrete Derivative1'
- * '<S26>'  : 'vehicle_control/Vehicle Control(TV&TC)/Discrete Derivative3'
- * '<S27>'  : 'vehicle_control/Vehicle Control(TV&TC)/FB_Ki1'
- * '<S28>'  : 'vehicle_control/Vehicle Control(TV&TC)/FB_Kp'
- * '<S29>'  : 'vehicle_control/Vehicle Control(TV&TC)/FB_P'
- * '<S30>'  : 'vehicle_control/Vehicle Control(TV&TC)/FF'
- * '<S31>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function1'
- * '<S32>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function12'
- * '<S33>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function14'
- * '<S34>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function18'
- * '<S35>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function19'
- * '<S36>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function20'
- * '<S37>'  : 'vehicle_control/Vehicle Control(TV&TC)/P_limit'
- * '<S38>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic10'
- * '<S39>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic11'
- * '<S40>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic12'
- * '<S41>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic13'
- * '<S42>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic14'
- * '<S43>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic15'
- * '<S44>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic8'
- * '<S45>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic9'
- * '<S46>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem10'
- * '<S47>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4'
- * '<S48>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem7'
- * '<S49>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem8'
- * '<S50>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem9'
- * '<S51>'  : 'vehicle_control/Vehicle Control(TV&TC)/System ID'
- * '<S52>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1'
- * '<S53>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1'
- * '<S54>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1'
- * '<S55>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1'
- * '<S56>'  : 'vehicle_control/Vehicle Control(TV&TC)/ax_filter'
- * '<S57>'  : 'vehicle_control/Vehicle Control(TV&TC)/ay_filter'
- * '<S58>'  : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1'
- * '<S59>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter4'
- * '<S60>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter5'
- * '<S61>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter6'
- * '<S62>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter7'
- * '<S63>'  : 'vehicle_control/Vehicle Control(TV&TC)/torque_distribution'
- * '<S64>'  : 'vehicle_control/Vehicle Control(TV&TC)/yaw rate reference'
- * '<S65>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem10/MATLAB Function'
- * '<S66>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function1'
- * '<S67>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function2'
- * '<S68>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function3'
- * '<S69>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function4'
- * '<S70>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem7/MATLAB Function'
- * '<S71>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem8/MATLAB Function'
- * '<S72>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem9/MATLAB Function'
- * '<S73>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/MATLAB Function'
- * '<S74>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/MATLAB Function1'
- * '<S75>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/MATLAB Function2'
- * '<S76>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/Rate Limiter Dynamic'
- * '<S77>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/Saturation Dynamic2'
- * '<S78>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/Rate Limiter Dynamic/Saturation Dynamic'
- * '<S79>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/MATLAB Function'
- * '<S80>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/MATLAB Function1'
- * '<S81>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/MATLAB Function2'
- * '<S82>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/Rate Limiter Dynamic'
- * '<S83>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/Saturation Dynamic2'
- * '<S84>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/Rate Limiter Dynamic/Saturation Dynamic'
- * '<S85>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/MATLAB Function'
- * '<S86>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/MATLAB Function1'
- * '<S87>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/MATLAB Function2'
- * '<S88>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/Rate Limiter Dynamic'
- * '<S89>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/Saturation Dynamic2'
- * '<S90>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/Rate Limiter Dynamic/Saturation Dynamic'
- * '<S91>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/MATLAB Function'
- * '<S92>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/MATLAB Function1'
- * '<S93>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/MATLAB Function2'
- * '<S94>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/Rate Limiter Dynamic'
- * '<S95>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/Saturation Dynamic2'
- * '<S96>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/Rate Limiter Dynamic/Saturation Dynamic'
- * '<S97>'  : 'vehicle_control/Vehicle Control(TV&TC)/ax_filter/MATLAB Function'
- * '<S98>'  : 'vehicle_control/Vehicle Control(TV&TC)/ay_filter/MATLAB Function'
- * '<S99>'  : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion1'
- * '<S100>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion2'
- * '<S101>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion3'
- * '<S102>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion4'
- * '<S103>' : 'vehicle_control/Vehicle Control(TV&TC)/filter4/MATLAB Function'
- * '<S104>' : 'vehicle_control/Vehicle Control(TV&TC)/filter5/MATLAB Function'
- * '<S105>' : 'vehicle_control/Vehicle Control(TV&TC)/filter6/MATLAB Function'
- * '<S106>' : 'vehicle_control/Vehicle Control(TV&TC)/filter7/MATLAB Function'
- * '<S107>' : 'vehicle_control/Vehicle Control(TV&TC)/yaw rate reference/reference yaw rate'
+ * '<S21>'  : 'vehicle_control/LaunchControl/Torque_Limit/pow_cap'
+ * '<S22>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion4'
+ * '<S23>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion5'
+ * '<S24>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion6'
+ * '<S25>'  : 'vehicle_control/Vehicle Control(TV&TC)/Angular Velocity Conversion7'
+ * '<S26>'  : 'vehicle_control/Vehicle Control(TV&TC)/Discrete Derivative1'
+ * '<S27>'  : 'vehicle_control/Vehicle Control(TV&TC)/Discrete Derivative3'
+ * '<S28>'  : 'vehicle_control/Vehicle Control(TV&TC)/FB_Ki1'
+ * '<S29>'  : 'vehicle_control/Vehicle Control(TV&TC)/FB_Kp'
+ * '<S30>'  : 'vehicle_control/Vehicle Control(TV&TC)/FB_P'
+ * '<S31>'  : 'vehicle_control/Vehicle Control(TV&TC)/FF'
+ * '<S32>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function1'
+ * '<S33>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function12'
+ * '<S34>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function14'
+ * '<S35>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function18'
+ * '<S36>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function19'
+ * '<S37>'  : 'vehicle_control/Vehicle Control(TV&TC)/MATLAB Function20'
+ * '<S38>'  : 'vehicle_control/Vehicle Control(TV&TC)/P_limit'
+ * '<S39>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic10'
+ * '<S40>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic11'
+ * '<S41>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic12'
+ * '<S42>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic13'
+ * '<S43>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic14'
+ * '<S44>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic15'
+ * '<S45>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic8'
+ * '<S46>'  : 'vehicle_control/Vehicle Control(TV&TC)/Saturation Dynamic9'
+ * '<S47>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem10'
+ * '<S48>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4'
+ * '<S49>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem7'
+ * '<S50>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem8'
+ * '<S51>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem9'
+ * '<S52>'  : 'vehicle_control/Vehicle Control(TV&TC)/System ID'
+ * '<S53>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1'
+ * '<S54>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1'
+ * '<S55>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1'
+ * '<S56>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1'
+ * '<S57>'  : 'vehicle_control/Vehicle Control(TV&TC)/ax_filter'
+ * '<S58>'  : 'vehicle_control/Vehicle Control(TV&TC)/ay_filter'
+ * '<S59>'  : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1'
+ * '<S60>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter4'
+ * '<S61>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter5'
+ * '<S62>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter6'
+ * '<S63>'  : 'vehicle_control/Vehicle Control(TV&TC)/filter7'
+ * '<S64>'  : 'vehicle_control/Vehicle Control(TV&TC)/torque_distribution'
+ * '<S65>'  : 'vehicle_control/Vehicle Control(TV&TC)/yaw rate reference'
+ * '<S66>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem10/MATLAB Function'
+ * '<S67>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function1'
+ * '<S68>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function2'
+ * '<S69>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function3'
+ * '<S70>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem4/MATLAB Function4'
+ * '<S71>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem7/MATLAB Function'
+ * '<S72>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem8/MATLAB Function'
+ * '<S73>'  : 'vehicle_control/Vehicle Control(TV&TC)/Subsystem9/MATLAB Function'
+ * '<S74>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/MATLAB Function'
+ * '<S75>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/MATLAB Function1'
+ * '<S76>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/MATLAB Function2'
+ * '<S77>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/Rate Limiter Dynamic'
+ * '<S78>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/Saturation Dynamic2'
+ * '<S79>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FL1/Rate Limiter Dynamic/Saturation Dynamic'
+ * '<S80>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/MATLAB Function'
+ * '<S81>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/MATLAB Function1'
+ * '<S82>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/MATLAB Function2'
+ * '<S83>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/Rate Limiter Dynamic'
+ * '<S84>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/Saturation Dynamic2'
+ * '<S85>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_FR1/Rate Limiter Dynamic/Saturation Dynamic'
+ * '<S86>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/MATLAB Function'
+ * '<S87>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/MATLAB Function1'
+ * '<S88>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/MATLAB Function2'
+ * '<S89>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/Rate Limiter Dynamic'
+ * '<S90>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/Saturation Dynamic2'
+ * '<S91>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RL1/Rate Limiter Dynamic/Saturation Dynamic'
+ * '<S92>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/MATLAB Function'
+ * '<S93>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/MATLAB Function1'
+ * '<S94>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/MATLAB Function2'
+ * '<S95>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/Rate Limiter Dynamic'
+ * '<S96>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/Saturation Dynamic2'
+ * '<S97>'  : 'vehicle_control/Vehicle Control(TV&TC)/TC_RR1/Rate Limiter Dynamic/Saturation Dynamic'
+ * '<S98>'  : 'vehicle_control/Vehicle Control(TV&TC)/ax_filter/MATLAB Function'
+ * '<S99>'  : 'vehicle_control/Vehicle Control(TV&TC)/ay_filter/MATLAB Function'
+ * '<S100>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion1'
+ * '<S101>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion2'
+ * '<S102>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion3'
+ * '<S103>' : 'vehicle_control/Vehicle Control(TV&TC)/bicycle model steering angle1/Angle Conversion4'
+ * '<S104>' : 'vehicle_control/Vehicle Control(TV&TC)/filter4/MATLAB Function'
+ * '<S105>' : 'vehicle_control/Vehicle Control(TV&TC)/filter5/MATLAB Function'
+ * '<S106>' : 'vehicle_control/Vehicle Control(TV&TC)/filter6/MATLAB Function'
+ * '<S107>' : 'vehicle_control/Vehicle Control(TV&TC)/filter7/MATLAB Function'
+ * '<S108>' : 'vehicle_control/Vehicle Control(TV&TC)/yaw rate reference/reference yaw rate'
  */
 #endif                                 /* vehicle_control_h_ */
 
